@@ -1,0 +1,36 @@
+dependencies:
+- name: rabbitmq
+  repository: oci://registry-1.docker.io/bitnamicharts
+  version: 13.0.0
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 14.1.0
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 14.1.0
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 14.1.0
+- name: ms-auth
+  repository: file://charts/ms-auth
+  version: 0.1.0
+- name: ms-tutorias
+  repository: file://charts/ms-tutorias
+  version: 0.1.0
+- name: ms-usuarios
+  repository: file://charts/ms-usuarios
+  version: 0.1.0
+- name: ms-agenda
+  repository: file://charts/ms-agenda
+  version: 0.1.0
+- name: ms-notificaciones
+  repository: file://charts/ms-notificaciones
+  version: 0.1.0
+- name: ms-client-mobile-sim
+  repository: file://charts/ms-client-mobile-sim
+  version: 0.1.0
+- name: ms-tracking-dashboard
+  repository: file://charts/ms-tracking-dashboard
+  version: 0.1.0
+digest: sha256:6781b83ba6b2d9d5ac5173b0f91462f59e94eae73355831e980413c163448fe1
+generated: "2025-12-05T20:25:17.167507-05:00"

@@ -1,0 +1,50 @@
+apiVersion: v2
+name: tutorias-stack
+description: Umbrella Chart para el despliegue completo de la arquitectura de Tutorías.
+type: application
+version: 1.0.0
+
+dependencies:
+# 1. Microservicios (charts locales)
+- name: ms-auth
+  version: "1.0.0"
+  repository: "file://charts/ms-auth"
+- name: ms-tutorias
+  version: "1.0.0"
+  repository: "file://charts/ms-tutorias"
+- name: ms-usuarios
+  version: "1.0.0"
+  repository: "file://charts/ms-usuarios"
+- name: ms-agenda
+  version: "1.0.0"
+  repository: "file://charts/ms-agenda"
+- name: ms-notificaciones
+  version: "1.0.0"
+  repository: "file://charts/ms-notificaciones"
+- name: ms-client-mobile-sim
+  version: "1.0.0"
+  repository: "file://charts/ms-client-mobile-sim"
+- name: ms-tracking-dashboard
+  version: "1.0.0"
+  repository: "file://charts/ms-tracking-dashboard"
+
+# 2. Infraestructura (charts externos con Alias)
+- name: postgresql
+  version: "13.2.29" # Revisa la versión actual de Bitnami
+  repository: "https://charts.bitnami.com/bitnami"
+  alias: db-usuarios
+
+- name: postgresql
+  version: "13.2.29" # Misma versión
+  repository: "https://charts.bitnami.com/bitnami"
+  alias: db-agenda
+
+- name: postgresql
+  version: "13.2.29" # Misma versión
+  repository: "https://charts.bitnami.com/bitnami"
+  alias: db-tutorias
+
+- name: rabbitmq
+  version: "12.0.0" # Revisa la versión actual de Bitnami
+  repository: "https://charts.bitnami.com/bitnami"
+  alias: rabbitmq-broker

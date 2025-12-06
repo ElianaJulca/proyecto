@@ -1,0 +1,27 @@
+# argocd-app.yaml (Crear o verificar este archivo en la raíz de gitops-tutorias/)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tutorias-full-stack
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  # REEMPLAZA con tu URL REAL del repositorio GitHub/GitLab
+  source:
+    repoURL: https://github.com/ElianaJulca/proyecto.git
+    targetRevision: master # O 'main' si lo cambiaste
+    path: tutorias-stack # La carpeta donde está el Umbrella Chart
+    helm:
+      valueFiles:
+      - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tutorias
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
